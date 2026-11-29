@@ -1,0 +1,481 @@
+"""PAR-CLIP FASTQ -> per-base 3'UTR TSVs for src/train_two_component.py.
+
+    cd preprocessing && pixi run pipeline            # everything
+    pixi run pipeline -- -n                          # dry run
+    pixi run pipeline -- counts_only                 # stop after per-run counting
+
+Steps per run: adapter detection -> cutadapt -> STAR (end-to-end, <=2 mismatches)
+-> contaminant (rRNA/tRNA) read filter -> per-base counts over canonical 3'UTRs. Then groups of runs are pooled into
+train (all chromosomes but chr10) and test (chr10) TSVs, one per signal.
+"""
+
+import json
+import sys
+import os
+import re
+from pathlib import Path
+
+import pandas as pd
+
+configfile: "config.yaml"
+
+OUT = config["outdir"]
+REF = config["refdir"]
+FQ = config["fastq_dir"]
+
+man = pd.read_csv(config["manifest"], sep="\t", dtype=str)
+if not config.get("include_background", False):
+    man = man[man["role"] != "background"]
+
+
+def _complete(row):
+    path = os.path.join(FQ, row["local_path"])
+    return os.path.exists(path) and not os.path.exists(path + ".aria2")
+
+
+ok = man.apply(_complete, axis=1)
+if not ok.all():
+    missing = man.loc[~ok, "run"].tolist()
+    if config.get("skip_incomplete_downloads", True):
+        sys.stderr.write(f"[pipeline] skipping {len(missing)} incomplete downloads: {' '.join(missing)}\n")
+        man = man[ok]
+    else:
+        raise ValueError(f"incomplete downloads: {missing}")
+
+RUNS = dict(zip(man["run"], man["local_path"]))
+# Per-run trimming overrides (config run_overrides): adapter (sequence, N = wildcard, or "none") and cut5.
+OVERRIDES = config.get("run_overrides") or {}
+
+
+EXCLUDE_RUNS = set(config.get("exclude_runs", []))
+
+# Per-run protocol settings from the manifest. protocol: parclip (default) or eclip. eCLIP reads come
+# already trimmed, with the UMI moved into the read name: no adapter trimming, and duplicates are
+# collapsed by UMI + 5' position (umi: true). library_strand: empty = config library_strand.
+for _col, _default in [("protocol", "parclip"), ("umi", "false"), ("library_strand", "")]:
+    if _col not in man.columns:
+        man[_col] = _default
+    man[_col] = man[_col].fillna(_default).replace("", _default)
+
+
+def run_meta(run, col):
+    return man.loc[man["run"] == run, col].iloc[0]
+
+
+def is_eclip(run):
+    return run_meta(run, "protocol") == "eclip"
+
+
+def strand_of(run):
+    return run_meta(run, "library_strand") or config["library_strand"]
+
+
+def dedup_of(run):
+    return "umi" if str(run_meta(run, "umi")).lower() == "true" else "sequence"
+
+
+# Sequencing runs of the same library (manifest column ``library``; empty = the run itself) are
+# counted together, so PCR duplicates are collapsed across lanes (count_library). Pooled TSVs are
+# built from one count file per library.
+if "library" not in man.columns:
+    man["library"] = man["run"]
+man["library"] = man["library"].fillna("").where(man["library"].fillna("") != "", man["run"])
+LIBRARIES = man.groupby("library")["run"].apply(sorted).to_dict()
+MULTI_LIBS = {lib: runs for lib, runs in LIBRARIES.items() if len(runs) > 1}
+assert not set(MULTI_LIBS) & set(RUNS), "library names must differ from run accessions"
+
+
+def lib_counts(lib):
+    return f"{OUT}/counts/library/{lib}.npz" if lib in MULTI_LIBS else f"{OUT}/counts/{lib}.npz"
+
+
+def group_runs(spec):
+    """Runs matching every ``column: value(s)`` condition of a group, minus those matching any
+    condition under ``exclude`` (e.g. ``exclude: {tissue: kidney}``)."""
+    sel = man[~man["run"].isin(EXCLUDE_RUNS)]
+    for col, val in spec.items():
+        if col == "exclude":
+            continue
+        vals = val if isinstance(val, list) else [val]
+        sel = sel[sel[col].isin(vals)]
+    for col, val in (spec.get("exclude") or {}).items():
+        vals = val if isinstance(val, list) else [val]
+        sel = sel[~sel[col].isin(vals)]
+    return sorted(sel["run"])
+
+
+def group_libraries(runs):
+    libs = sorted(set(man.loc[man["run"].isin(runs), "library"]))
+    for lib in libs:
+        missing = set(LIBRARIES[lib]) - set(runs)
+        assert not missing, f"group selects only part of library {lib} (missing {missing})"
+    return libs
+
+
+GROUPS = {g: group_runs(s) for g, s in config["groups"].items()}
+GROUPS = {g: r for g, r in GROUPS.items() if r}
+
+# A group must not mix different treatments of the same cell line (manifest column `condition`;
+# empty = not annotated, not checked).
+if "condition" in man.columns:
+    for _g, _runs in GROUPS.items():
+        _sel = man[man["run"].isin(_runs) & (man["condition"].fillna("") != "")]
+        _mixed = _sel.groupby("cell_line")["condition"].nunique()
+        _mixed = _mixed[_mixed > 1]
+        if len(_mixed):
+            raise ValueError(f"group {_g} mixes conditions of the same cell line: "
+                             + ", ".join(f"{c} ({' / '.join(sorted(_sel.loc[_sel.cell_line == c, 'condition'].unique()))})"
+                                         for c in _mixed.index))
+# Groups listed in library_normalise also get a {group}_libnorm version, pooled with equal weight
+# per library (build_tsv.py --pool equal_library).
+POOL = {}
+for g in config.get("library_normalise") or []:
+    if g in GROUPS:
+        GROUPS[f"{g}_libnorm"] = GROUPS[g]
+        POOL[f"{g}_libnorm"] = "equal_library"
+TEST = config["test_chromosomes"]
+TEST_TAG = "_".join(TEST)
+SPLITS = {"train": f"all_chrs_except_{TEST_TAG}", "test": f"only_{TEST_TAG}"}
+
+BGSUB = config.get("background_subtract") or {}
+BG_GROUP = BGSUB.get("background")
+BGSUB_GROUPS = [g for g in BGSUB.get("groups", []) if g in GROUPS] if BG_GROUP in GROUPS else []
+# Subtracted outputs: name -> (AGO group, background group, scale). {group}_bgsub uses the default
+# background; background_subtract.pairs adds named pairs (e.g. an eCLIP IP group minus its own
+# size-matched input group).
+SUBS = {f"{g}_bgsub": (g, BG_GROUP, BGSUB.get("scale", "median_ratio")) for g in BGSUB_GROUPS}
+for _name, _p in (BGSUB.get("pairs") or {}).items():
+    if _p["group"] in GROUPS and _p["background"] in GROUPS:
+        SUBS[_name] = (_p["group"], _p["background"], _p.get("scale", BGSUB.get("scale", "median_ratio")))
+
+
+wildcard_constraints:
+    run=r"[^/]+",
+    lib=r"[^/]+",
+
+
+def tsv(group, signal, split):
+    return f"{OUT}/tsv/{group}.{signal}.3UTR.{SPLITS[split]}.tsv"
+
+
+rule all:
+    input:
+        [tsv(g, s, sp) for g in GROUPS for s in config["signals"] for sp in SPLITS],
+        [tsv(n, s, sp) for n in SUBS for s in config["signals"] for sp in SPLITS],
+        f"{OUT}/qc_summary.tsv",
+
+
+rule counts_only:
+    input:
+        expand(f"{OUT}/counts/{{run}}.npz", run=RUNS),
+        f"{OUT}/qc_summary.tsv",
+
+
+# ---------------------------------------------------------------- reference --
+rule download_genome:
+    output: f"{REF}/GRCh38.primary_assembly.genome.fa"
+    params: url=config["genome_url"]
+    shell: "wget -q -O - {params.url} | pigz -dc > {output}.tmp && mv {output}.tmp {output}"
+
+
+rule download_gtf:
+    output: f"{REF}/gencode.v44.primary_assembly.annotation.gtf"
+    params: url=config["gtf_url"]
+    shell: "wget -q -O - {params.url} | pigz -dc > {output}.tmp && mv {output}.tmp {output}"
+
+
+rule faidx:
+    input: rules.download_genome.output
+    output: f"{REF}/GRCh38.primary_assembly.genome.fa.fai"
+    shell: "samtools faidx {input}"
+
+
+rule star_index:
+    input:
+        fa=rules.download_genome.output,
+        gtf=rules.download_gtf.output,
+    output: directory(f"{REF}/star_index_GRCh38_gencode44")
+    threads: 32
+    resources: mem_gb=64
+    log: f"{REF}/star_index.log"
+    shell:
+        """
+        mkdir -p {output}
+        STAR --runMode genomeGenerate --runThreadN {threads} --genomeDir {output} \
+             --genomeFastaFiles {input.fa} --sjdbGTFfile {input.gtf} --sjdbOverhang 49 \
+             --outTmpDir {output}_tmp --outFileNamePrefix {output}/ > {log} 2>&1
+        rm -rf {output}_tmp
+        """
+
+
+rule utr_bed:
+    input: rules.download_gtf.output
+    output: f"{REF}/gencode44_canonical_3UTR.bed12"
+    params:
+        gt=" ".join(config["gene_types"]),
+        ch=" ".join(config["chromosomes"]),
+        ml=config["min_utr_len"],
+    shell:
+        "python scripts/make_utr_bed.py {input} {output} --gene-types {params.gt} "
+        "--chromosomes {params.ch} --min-len {params.ml}"
+
+
+rule mask_bed:
+    input: rules.download_gtf.output
+    output: f"{REF}/gencode44_small_rna_mask.bed"
+    params: gt="|".join(config["mask_gene_types"])
+    shell:
+        """
+        awk -F'\t' -v OFS='\t' '$3=="gene" && $9 ~ /gene_type "({params.gt})"/ {{
+            match($9, /gene_name "[^"]+"/); n=substr($9, RSTART+11, RLENGTH-12);
+            print $1, $4-1, $5, n, 0, $7 }}' {input} | sort -k1,1 -k2,2n > {output}
+        """
+
+
+rule download_contaminants:
+    output:
+        smr=f"{REF}/contaminants_src/smr_v4.3_default_db.fasta",
+        rdna=f"{REF}/contaminants_src/U13369.1.fa",
+        trna=f"{REF}/contaminants_src/hg38-mature-tRNAs.fa",
+    params:
+        smr=config["contaminants"]["sortmerna_url"],
+        rdna=config["contaminants"]["rdna_url"],
+        trna=config["contaminants"]["trna_url"],
+        d=f"{REF}/contaminants_src",
+    shell:
+        """
+        wget -q -O - {params.smr} | tar xzf - -C {params.d} smr_v4.3_default_db.fasta
+        wget -q -O {output.rdna} "{params.rdna}"
+        wget -q -O {output.trna} {params.trna}
+        """
+
+
+rule contaminant_index:
+    input: rules.download_contaminants.output
+    output:
+        fa=f"{REF}/contaminants.fa",
+        idx=directory(f"{REF}/bowtie2_contaminants"),
+    threads: 32
+    log: f"{REF}/bowtie2_contaminants.log"
+    shell:
+        """
+        python scripts/make_contaminants.py --sortmerna {input[0]} --rdna {input[1]} \
+            --trna {input[2]} {output.fa}
+        mkdir -p {output.idx}
+        bowtie2-build --threads {threads} {output.fa} {output.idx}/contaminants > {log} 2>&1
+        """
+
+
+# ------------------------------------------------------------------ per run --
+rule detect_adapter:
+    input: lambda w: os.path.join(FQ, RUNS[w.run])
+    output:
+        adapter=f"{OUT}/trim/{{run}}.adapter.txt",
+        json=f"{OUT}/trim/{{run}}.adapter.json",
+    params: n=config["adapter_sample_reads"]
+    shell: "python scripts/detect_adapter.py {input} --n {params.n} --json {output.json} > {output.adapter}"
+
+
+rule trim:
+    input:
+        fq=lambda w: os.path.join(FQ, RUNS[w.run]),
+        adapter=rules.detect_adapter.output.adapter,
+    output:
+        fq=temp(f"{OUT}/trim/{{run}}.trimmed.fastq.gz"),
+        json=f"{OUT}/trim/{{run}}.cutadapt.json",
+    threads: 8
+    params:
+        m=config["min_read_len"], q=config["quality_cutoff"],
+        a5=lambda w: "" if is_eclip(w.run) else config["five_prime_adapter"],
+        oa=lambda w: "none" if is_eclip(w.run) else OVERRIDES.get(w.run, {}).get("adapter", ""),
+        ou=lambda w: "0" if is_eclip(w.run) else OVERRIDES.get(w.run, {}).get("cut5", ""),
+    log: f"{OUT}/trim/{{run}}.cutadapt.log"
+    shell:
+        """
+        A=$(cut -f1 {input.adapter}); U=$(cut -f2 {input.adapter})
+        [ -n "{params.oa}" ] && A="{params.oa}"; [ "$A" = "none" ] && A=""
+        [ -n "{params.ou}" ] && U="{params.ou}"
+        ADAPT=""; [ -n "$A" ] && ADAPT="-a $A"
+        CUT5=""; [ "$U" -gt 0 ] && CUT5="-u $U"
+        if [ -n "{params.a5}" ]; then set -- -g "{params.a5};min_overlap=10" -n 2; else set --; fi
+        cutadapt $ADAPT $CUT5 "$@" \
+            -j {threads} -m {params.m} -q {params.q} --trim-n \
+            --json {output.json} -o {output.fq} {input.fq} > {log} 2>&1
+        """
+
+
+rule align:
+    input:
+        fq=rules.trim.output.fq,
+        idx=rules.star_index.output,
+    output:
+        bam=f"{OUT}/bam/{{run}}.bam",
+        bai=f"{OUT}/bam/{{run}}.bam.bai",
+        log=f"{OUT}/bam/{{run}}.Log.final.out",
+    threads: config["star_threads"]
+    resources: mem_gb=45
+    params:
+        prefix=f"{OUT}/bam/{{run}}.",
+        mm=config["max_mismatches"],
+        mf=config["max_mismatch_frac"],
+        mh=config["max_multimap"],
+    shell:
+        """
+        rm -rf {params.prefix}_STARtmp
+        STAR --runThreadN {threads} --genomeDir {input.idx} \
+             --readFilesIn {input.fq} --readFilesCommand zcat \
+             --outFileNamePrefix {params.prefix} \
+             --outSAMtype BAM SortedByCoordinate --limitBAMsortRAM 20000000000 \
+             --outSAMattributes NH HI AS nM MD \
+             --alignEndsType EndToEnd \
+             --outFilterMismatchNmax {params.mm} --outFilterMismatchNoverLmax {params.mf} \
+             --outFilterMultimapNmax {params.mh} \
+             --outFilterScoreMinOverLread 0 --outFilterMatchNminOverLread 0 \
+             --outFilterMatchNmin 16 --alignIntronMax 100000 \
+             --outSAMunmapped None
+        mv {params.prefix}Aligned.sortedByCoord.out.bam {output.bam}
+        samtools index {output.bam}
+        rm -rf {params.prefix}_STARtmp {params.prefix}Log.progress.out
+        """
+
+
+rule contam_filter:
+    input:
+        bam=rules.align.output.bam,
+        bai=rules.align.output.bai,
+        bed=rules.utr_bed.output,
+        idx=rules.contaminant_index.output.idx,
+    output:
+        names=f"{OUT}/counts/{{run}}.contaminant_reads.txt.gz",
+        json=f"{OUT}/counts/{{run}}.contaminant.json",
+    threads: 8
+    shell:
+        "python scripts/contam_filter.py {input.bam} {input.bed} {input.idx}/contaminants "
+        "{output.names} {output.json} --threads {threads} > /dev/null"
+
+
+rule count:
+    input:
+        bam=rules.align.output.bam,
+        bai=rules.align.output.bai,
+        contam=rules.contam_filter.output.names,
+        bed=rules.utr_bed.output,
+        mask=rules.mask_bed.output,
+    output:
+        npz=f"{OUT}/counts/{{run}}.npz",
+        json=f"{OUT}/counts/{{run}}.stats.json",
+    threads: config["count_threads"]
+    params:
+        strand=lambda w: strand_of(w.run),
+        dedup=lambda w: dedup_of(w.run),
+        mc=config.get("max_copies_per_sequence", 0),
+    shell:
+        "python scripts/count_utr.py {input.bed} {output.npz} {output.json} --bam {input.bam} "
+        "--mask {input.mask} --exclude-names {input.contam} --max-copies {params.mc} --library-strand {params.strand} "
+        "--dedup {params.dedup} --threads {threads} > /dev/null"
+
+
+rule count_library:
+    """One count file for a library sequenced over several runs (lanes): duplicates collapsed jointly."""
+    input:
+        bam=lambda w: expand(f"{OUT}/bam/{{run}}.bam", run=MULTI_LIBS[w.lib]),
+        bai=lambda w: expand(f"{OUT}/bam/{{run}}.bam.bai", run=MULTI_LIBS[w.lib]),
+        contam=lambda w: expand(f"{OUT}/counts/{{run}}.contaminant_reads.txt.gz", run=MULTI_LIBS[w.lib]),
+        bed=rules.utr_bed.output,
+        mask=rules.mask_bed.output,
+    output:
+        npz=f"{OUT}/counts/library/{{lib}}.npz",
+        json=f"{OUT}/counts/library/{{lib}}.stats.json",
+    threads: config["count_threads"]
+    params:
+        strand=lambda w: strand_of(MULTI_LIBS[w.lib][0]),
+        dedup=lambda w: dedup_of(MULTI_LIBS[w.lib][0]),
+        mc=config.get("max_copies_per_sequence", 0),
+    shell:
+        "python scripts/count_utr.py {input.bed} {output.npz} {output.json} --bam {input.bam} "
+        "--mask {input.mask} --exclude-names {input.contam} --max-copies {params.mc} --library-strand {params.strand} "
+        "--dedup {params.dedup} --threads {threads} > /dev/null"
+
+
+# ------------------------------------------------------------------- pooled --
+rule build_tsv:
+    input:
+        counts=lambda w: [lib_counts(lib) for lib in group_libraries(GROUPS[w.group])],
+        bed=rules.utr_bed.output,
+        fa=rules.download_genome.output,
+        fai=rules.faidx.output,
+    output:
+        train=f"{OUT}/tsv/{{group}}.{{signal}}.3UTR.{SPLITS['train']}.tsv",
+        test=f"{OUT}/tsv/{{group}}.{{signal}}.3UTR.{SPLITS['test']}.tsv",
+        summary=f"{OUT}/tsv/{{group}}.{{signal}}.summary.json",
+    wildcard_constraints:
+        group="|".join(re.escape(g) for g in GROUPS),
+    params:
+        test=" ".join(TEST),
+        pool=lambda w: POOL.get(w.group, "sum"),
+    shell:
+        "python scripts/build_tsv.py --bed {input.bed} --fasta {input.fa} "
+        "--counts {input.counts} --signal {wildcards.signal} --test-chromosomes {params.test} "
+        "--train-out {output.train} --test-out {output.test} --summary {output.summary} --pool {params.pool}"
+
+
+rule background_subtract:
+    input:
+        ago_train=lambda w: tsv(SUBS[w.name][0], w.signal, "train"),
+        ago_test=lambda w: tsv(SUBS[w.name][0], w.signal, "test"),
+        bg_train=lambda w: tsv(SUBS[w.name][1], w.signal, "train"),
+        bg_test=lambda w: tsv(SUBS[w.name][1], w.signal, "test"),
+    output:
+        train=f"{OUT}/tsv/{{name}}.{{signal}}.3UTR.{SPLITS['train']}.tsv",
+        test=f"{OUT}/tsv/{{name}}.{{signal}}.3UTR.{SPLITS['test']}.tsv",
+        summary=f"{OUT}/tsv/{{name}}.{{signal}}.summary.json",
+    wildcard_constraints:
+        name="|".join(re.escape(n) for n in SUBS) or "NONE",
+    params:
+        scale=lambda w: SUBS[w.name][2],
+        mr=BGSUB.get("min_reads", 20),
+    shell:
+        "python scripts/subtract_background.py --ago-train {input.ago_train} --ago-test {input.ago_test} "
+        "--bg-train {input.bg_train} --bg-test {input.bg_test} --scale {params.scale} --min-reads {params.mr} "
+        "--train-out {output.train} --test-out {output.test} --summary {output.summary} > /dev/null"
+
+
+rule qc_summary:
+    input:
+        adapters=expand(f"{OUT}/trim/{{run}}.adapter.json", run=RUNS),
+        cut=expand(f"{OUT}/trim/{{run}}.cutadapt.json", run=RUNS),
+        star=expand(f"{OUT}/bam/{{run}}.Log.final.out", run=RUNS),
+        counts=expand(f"{OUT}/counts/{{run}}.stats.json", run=RUNS),
+        contam=expand(f"{OUT}/counts/{{run}}.contaminant.json", run=RUNS),
+    output: f"{OUT}/qc_summary.tsv"
+    run:
+        rows = []
+        for run in [os.path.basename(p).split(".")[0] for p in input.adapters]:
+            meta = man[man["run"] == run].iloc[0]
+            ad = json.load(open(f"{OUT}/trim/{run}.adapter.json"))
+            cu = json.load(open(f"{OUT}/trim/{run}.cutadapt.json"))
+            st = {}
+            for line in open(f"{OUT}/bam/{run}.Log.final.out"):
+                if "|" in line:
+                    k, v = line.split("|", 1)
+                    st[k.strip()] = v.strip()
+            co = json.load(open(f"{OUT}/counts/{run}.stats.json"))
+            ct = json.load(open(f"{OUT}/counts/{run}.contaminant.json"))
+            rows.append({
+                "run": run, "sample": meta["sample"], "study": meta["study"],
+                "cell_line": meta["cell_line"], "protein": meta["protein"],
+                "adapter": ad.get("adapter"),
+                "reads_in": cu["read_counts"]["input"],
+                "reads_after_trim": cu["read_counts"]["output"],
+                "uniquely_mapped_pct": st.get("Uniquely mapped reads %"),
+                "multimapped_pct": st.get("% of reads mapped to multiple loci"),
+                "too_short_pct": st.get("% of reads unmapped: too short"),
+                "in_groups": run not in EXCLUDE_RUNS,
+                "utr_contaminant_frac": ct["contaminant_fraction"],
+                "utr_duplicate_frac": co.get("duplicate_fraction"),
+                "utr_reads": co["utr_reads_sense"],
+                "sense_fraction": co["sense_fraction"],
+                "tc_per_read": co["tc_per_read"],
+                "utrs_with_reads": co["utrs_with_reads"],
+            })
+        pd.DataFrame(rows).to_csv(output[0], sep="\t", index=False)

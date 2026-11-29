@@ -1,0 +1,247 @@
+# Paths are relative to this directory (preprocessing/).
+manifest: ../data/parclip/manifest.tsv     # written by the download step; local_path is relative to fastq_dir
+fastq_dir: ../data/parclip
+outdir: ../data/parclip/processed
+refdir: ../data/reference
+
+# Reference: GENCODE v44 / GRCh38 (the microCLIP paper used hg19 + Ensembl v75;
+# only sequence + per-base counts are passed to the model so the assembly is interchangeable).
+genome_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/GRCh38.primary_assembly.genome.fa.gz
+gtf_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/gencode.v44.primary_assembly.annotation.gtf.gz
+
+# Runs whose download is still in progress (an .aria2 sidecar file exists, or the file is missing)
+# are skipped and a warning is printed. When they finish, rerun the pipeline: the merged TSVs are
+# rebuilt automatically because their input file set changes.
+skip_incomplete_downloads: true
+# Set to true to also process the three FLAG-GFP background libraries (~700M reads in total).
+include_background: true
+
+# ---- trimming --------------------------------------------------------------
+# Illumina small-RNA 5' adapter (RA5), used by every library here. Dimer reads carry its
+# 3' tail (...CTACAGTCCGACGATC). Untrimmed, these 18-mers align to the genome with
+# mismatches and create huge false peaks (1.5M reads at one RWDD2A 3'UTR position).
+five_prime_adapter: GTTCAGAGTTCTACAGTCCGACGATC
+# Per-run overrides of the detected adapter / 5' cut, for libraries with random (UMI-like) bases,
+# which consensus detection can't see. Adapters are from the GEO sample records.
+run_overrides: {}
+min_read_len: 18          # after adapter removal (PAR-CLIP RNA fragments are ~20-35 nt)
+quality_cutoff: 20
+adapter_sample_reads: 500000
+
+# ---- alignment (STAR, end-to-end, no soft-clipping) --------------------------
+star_threads: 16
+max_mismatches: 2         # T>C conversions are mismatches; standard PAR-CLIP setting (PARalyzer/PARpipe)
+max_mismatch_frac: 0.1    # also <= 10% of mapped length: 1 mismatch for 18-19 nt, 2 for >= 20 nt
+max_multimap: 10          # multimappers are kept in the BAM but only unique reads (NH==1) are counted
+
+# ---- contaminant filter ----------------------------------------------------
+# UTR reads that align (bowtie2, sense, no gaps) to rRNA/tRNA with fewer mismatches than to
+# the genome, or perfectly, are not counted. Bacterial 16S/23S and human rRNA fragments otherwise
+# create single-sequence pileups (the FLAG-GFP libraries had 1.1M counts on NPFFR1 from one 16S 18-mer).
+contaminants:
+  sortmerna_url: https://github.com/biocore/sortmerna/releases/download/v4.3.4/database.tar.gz
+  rdna_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=U13369.1&rettype=fasta&retmode=text
+  trna_url: https://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/hg38-mature-tRNAs.fa
+
+# ---- regions ---------------------------------------------------------------
+# One 3'UTR per gene: the Ensembl_canonical transcript of protein-coding genes,
+# spliced into BED12 blocks.
+gene_types: [protein_coding]
+chromosomes: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11, chr12,
+              chr13, chr14, chr15, chr16, chr17, chr18, chr19, chr20, chr21, chr22, chrX, chrY]
+min_utr_len: 30
+# Reads overlapping these annotated small-RNA genes (same strand) are not counted.
+# Mature miRNAs are very abundant in AGO IPs, and miRNA genes inside 3'UTRs (e.g. MIR21 in VMP1)
+# would otherwise appear as the biggest "binding sites".
+mask_gene_types: [miRNA, snoRNA, snRNA, scaRNA, misc_RNA, rRNA, Mt_tRNA, vault_RNA, Y_RNA, ribozyme, sRNA, scRNA]
+
+# ---- counting ----------------------------------------------------------------
+# Library strandedness: small-RNA-kit PAR-CLIP reads are sense to the RNA.
+# Check counts/{run}.stats.json -> sense_fraction after the first run.
+library_strand: sense
+# PCR-duplicate collapse: keep at most this many unique reads with the same sequence and strand
+# per library (1 = full collapse, as in PARpipe; 0 = off). Without it single-library pileups
+# (ZNF703 in SRR189784, ARL6IP1/DAZAP2 in SRR1532979) dominated the pooled signal.
+max_copies_per_sequence: 1
+count_threads: 8
+
+# ---- output ------------------------------------------------------------------
+# Per-base signals written as the 14th column (one TSV per signal):
+#   coverage   : number of unique reads covering each base (default model target;
+#                includes the non-T-to-C reads that microCLIP showed are informative)
+#   tc         : T>C conversions per base (crosslink sites, sparse)
+#   read_start : read 5' ends per base
+signals: [coverage, tc, read_start]
+test_chromosomes: [chr10]
+
+# Runs processed but left out of every group (they stay in qc_summary.tsv).
+# On 2026-11-14, 34 AGO runs with < 10k unique UTR reads or sense fraction < 0.85 were removed
+# from the manifest and deleted (list: data/parclip/dropped_runs.tsv). The old manifest is in
+# manifest.before_drop.tsv.bak.
+exclude_runs: []
+
+# Libraries pooled into each output TSV (per-base counts are summed).
+# Each group is a filter on manifest columns. Every condition must match; a list means "any of".
+groups:
+  ago_all:
+    role: ago
+    protocol: parclip
+  ago2_hek293:
+    role: ago
+    protocol: parclip
+    protein: AGO2
+    cell_line: HEK293
+  background_flag_gfp:
+    role: background
+    protocol: parclip     # the eCLIP size-matched inputs are role: background too
+  ago_microclip:       # AGO runs from the microCLIP paper (Supp. Table 1) that passed the read filter
+    role: ago
+    protocol: parclip
+    source: microCLIP
+  ago_hek293:          # every HEK293 AGO library (Kishore, Hafner, Memczak): matches the HEK293 background
+    role: ago
+    protocol: parclip
+    cell_line: HEK293
+
+  # ---- leave-one-tissue-out ----
+  # Train on ago_all_minus_<tissue> (train split), test on the held-out tissue's chr10 split
+  # (ago_<tissue>.*.only_chr10.tsv): unseen genes in an unseen cell type. The held-out tissue's
+  # train split also works as a larger cross-tissue test, but its genes were seen in training
+  # (from other tissues). Kidney is HEK293 only, so its test group is ago_hek293.
+  # `tissue` is a manifest column. ovary, cervix, breast and embryonic_stem (1-2 libraries
+  # each) are too small to hold out and always stay in training.
+  ago_all_minus_kidney:
+    role: ago
+    protocol: parclip
+    exclude: {tissue: kidney}
+  ago_all_minus_prostate:
+    role: ago
+    protocol: parclip
+    exclude: {tissue: prostate}
+  ago_all_minus_b_cell:
+    role: ago
+    protocol: parclip
+    exclude: {tissue: b_cell}
+  ago_all_minus_colon:
+    role: ago
+    protocol: parclip
+    exclude: {tissue: colon}
+  ago_all_minus_brain:
+    role: ago
+    protocol: parclip
+    exclude: {tissue: brain}
+  ago_prostate:
+    role: ago
+    protocol: parclip
+    tissue: prostate
+  ago_b_cell:
+    role: ago
+    protocol: parclip
+    tissue: b_cell
+  ago_colon:
+    role: ago
+    protocol: parclip
+    tissue: colon
+  ago_brain:
+    role: ago
+    protocol: parclip
+    tissue: brain
+
+  # ---- AGO2 chimeric eCLIP (Manakov et al. 2022, GSE198250), kept apart from PAR-CLIP ----
+  # 11 HEK293T IP libraries (Expt1, Expt4, Expt9 and Expt10 293T-only), preprocessed FASTQs from
+  # Hybridetector_pipeline (UMIs in read names), symlinked under data/parclip/eclip/.
+  eclip_hek293t:
+    role: ago
+    protocol: eclip
+    cell_line: HEK293T
+    condition: untreated
+  # One group per cell line and condition (the pipeline refuses groups that mix conditions of one
+  # cell line). Only control / untreated samples were added; see the manifest `condition` column.
+  eclip_saec:          # GSE304955, Cas9 control clones C2, C3, C4 (C4 = 2 technical runs, merged)
+    role: ago
+    protocol: eclip
+    cell_line: SAEC
+    condition: Cas9_control
+  eclip_sum159pt:      # GSE263552, control cells (ZSWIM8 knockdown left out)
+    role: ago
+    protocol: eclip
+    cell_line: SUM159PT
+    condition: control
+  eclip_hspc:          # GSE180129, cord-blood HSPC ("cells B"), total eCLIP (miR-130a-targeted left out)
+    role: ago
+    protocol: eclip
+    cell_line: HSPC (cord blood)
+    condition: untreated_total
+  eclip_kasumi1:       # GSE180129, Kasumi-1 total eCLIP
+    role: ago
+    protocol: eclip
+    cell_line: Kasumi-1
+    condition: untreated_total
+  eclip_hct116:        # GSE297116, wild-type HCT116 whole cell (no UMIs: sequence-based duplicate collapse)
+    role: ago
+    protocol: eclip
+    cell_line: HCT116
+    condition: wild_type
+  eclip_all:           # all eCLIP groups above pooled (different cell lines, one condition each)
+    role: ago
+    protocol: eclip
+  # Manakov HEK293T IP libraries that have a size-matched input (Expt1, 4, 9; Expt10 has none locally)
+  # and those inputs (role: background), for input subtraction (background_subtract.pairs).
+  eclip_hek293t_matched:
+    role: ago
+    protocol: eclip
+    cell_line: HEK293T
+    exclude: {run: [SRR18281013]}
+  eclip_input_hek293t:
+    role: background
+    protocol: eclip
+    cell_line: HEK293T
+  # Leave-one-cell-line-out pools (eCLIP only). HCT116 is left out of every pool (FASTQs look
+  # pre-filtered); eclip_loco_minus_hct116 is the 5-line pool tested on HCT116.
+  eclip_loco_minus_hek293t:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116', 'HEK293T']}
+  eclip_loco_minus_saec:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116', 'SAEC']}
+  eclip_loco_minus_sum159pt:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116', 'SUM159PT']}
+  eclip_loco_minus_hspc:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116', 'HSPC (cord blood)']}
+  eclip_loco_minus_kasumi1:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116', 'Kasumi-1']}
+  eclip_loco_minus_hct116:
+    role: ago
+    protocol: eclip
+    exclude: {cell_line: ['HCT116']}
+
+# Groups that also get a {group}_libnorm version: every library scaled to the same total (train split)
+# before summing, so deep libraries (e.g. the two 22Rv1 runs, ~half of ago_all's raw counts) don't
+# dominate. Unnormalised pooling made the pooled model worse on every tissue (logs/loto_eval.log).
+library_normalise: [ago_all, ago_all_minus_kidney, ago_all_minus_prostate, ago_all_minus_b_cell,
+                    ago_all_minus_colon, ago_all_minus_brain, ago_hek293, ago_prostate, ago_b_cell,
+                    ago_colon, ago_brain, eclip_hek293t, eclip_all,
+                    eclip_loco_minus_hek293t, eclip_loco_minus_saec, eclip_loco_minus_sum159pt, eclip_loco_minus_hspc, eclip_loco_minus_kasumi1, eclip_loco_minus_hct116]
+
+# Background-subtracted targets: {group}_bgsub.{signal}... = max(AGO - s * background, 0) per base.
+# s is estimated on the train split. median_ratio: median per-UTR AGO/background total ratio (UTRs
+# with >= min_reads in both), the stricter option. total: ratio of library totals, the milder option.
+# The FLAG-GFP libraries are HEK293, so only HEK293 groups are subtracted.
+background_subtract:
+  background: background_flag_gfp
+  groups: [ago2_hek293, ago_hek293]
+  scale: median_ratio
+  min_reads: 20
+  # Named IP-minus-input pairs. median_ratio: s = median per-UTR IP/input ratio (strict: removes the
+  # typical UTR level). total: s = ratio of train-split totals (mild: removes input-shaped signal only).
+  pairs:
+    eclip_hek293t_insub: {group: eclip_hek293t_matched, background: eclip_input_hek293t, scale: median_ratio}
+    eclip_hek293t_insub_total: {group: eclip_hek293t_matched, background: eclip_input_hek293t, scale: total}

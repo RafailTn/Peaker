@@ -1,0 +1,116 @@
+accession	repository	authors	experiment	cell_line	tissue	sample
+GSE111432	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	osteoblast (hESC-derived)	Bone	SRR6807502
+GSE111432	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	osteoblast (hESC-derived)	Bone	SRR6807503
+GSE111432	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	osteoblast (hESC-derived)	Bone	SRR6807504
+GSE111432	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	osteoblast (hESC-derived)	Bone	SRR6807505
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328635
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328636
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328637
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328638
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328639
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328640
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328641
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328642
+GSE107467	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	fetal cortex GW15-19.5	Brain	SRR6328643
+GSE113638	ncbi.nlm.nih.gov/geo	GEO	iCLIP	hNSC (non-treated)	Brain	SRR7062770
+GSE113638	ncbi.nlm.nih.gov/geo	GEO	iCLIP	hNSC (non-treated)	Brain	SRR7062771
+GSE113638	ncbi.nlm.nih.gov/geo	GEO	iCLIP	hNSC (non-treated)	Brain	SRR7062772
+PRJNA231661	ebi.ac.uk/ena	Jefferson	CLIP	parietal cortex (normal)	Brain	SRR1822511
+PRJNA231661	ebi.ac.uk/ena	Jefferson	CLIP	parietal cortex (normal)	Brain	SRR1822512
+PRJNA299324	ebi.ac.uk/ena		HITS-CLIP	adult brain	Brain	SRR2735772
+PRJNA299324	ebi.ac.uk/ena		HITS-CLIP	adult brain	Brain	SRR2736018
+PRJNA299324	ebi.ac.uk/ena		HITS-CLIP	adult brain	Brain	SRR2736022
+GSE112651	ncbi.nlm.nih.gov/geo	GEO	iCLIP	T98G	Glioma	SRR6932728
+GSE112651	ncbi.nlm.nih.gov/geo	GEO	iCLIP	T98G	Glioma	SRR6932729
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906445
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906446
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906447
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906448
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906449
+GSE293517	ncbi.nlm.nih.gov/geo		PAR-CLIP	U87 (FLAG-AGO)	Glioma	SRR37906450
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671440
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671441
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671442
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671443
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671444
+GSE83410	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	left ventricle	Heart	SRR3671445
+GSE198145	ncbi.nlm.nih.gov/geo		CLIP	HepG2-AtRDR1 (-Dox)	Liver	SRR18271673
+GSE64675	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742056
+GSE64675	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742057
+GSE64675	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742058
+GSE64675	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742059
+GSE64675	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742060
+GSE64676	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742094
+GSE64676	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742095
+GSE64676	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742096
+GSE64676	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742097
+GSE64678	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742217
+GSE64678	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742218
+GSE64678	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742219
+GSE64678	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	Huh-7.5 (mock)	Liver	SRR1742220
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413156
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413157
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413158
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413159
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413160
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLIP	Huh-7.5	Liver	SRR2413161
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413175
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413176
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413177
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413178
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413179
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413180
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413181
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413182
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413183
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413184
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413185
+GSE73057	ncbi.nlm.nih.gov/geo	GEO	CLEAR-CLIP	Huh-7.5	Liver	SRR2413186
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379063
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379064
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379065
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379066
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379067
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379068
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379069
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379070
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379071
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379072
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379073
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379074
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379075
+GSE97056	ncbi.nlm.nih.gov/geo		HITS-CLIP	liver tissue (normal)	Liver	SRR5379076
+GSE183898	ncbi.nlm.nih.gov/geo	GEO	chimeric eCLIP	airway epithelial (siNC)	Lung	SRR15838306
+GSE183898	ncbi.nlm.nih.gov/geo	GEO	chimeric eCLIP	airway epithelial (siNC)	Lung	SRR15838307
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572734
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572735
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572736
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572737
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572740
+GSE205609	ncbi.nlm.nih.gov/geo		PAR-CLIP	primary trophoblast (mock)	Placenta	SRR19572741
+GSE155538	ncbi.nlm.nih.gov/geo	GEO	PAR-CLIP	HaCaT (WT)	Skin	SRR12365983
+GSE155538	ncbi.nlm.nih.gov/geo	GEO	PAR-CLIP	HaCaT (WT)	Skin	SRR12365984
+GSE155538	ncbi.nlm.nih.gov/geo	GEO	PAR-CLIP	HaCaT (WT)	Skin	SRR12365986
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690966
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690970
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690974
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690978
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690982
+GSE63797	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	foreskin fibroblast (0 h)	Skin	SRR1690986
+PRJNA353079	ebi.ac.uk/ena	SUB2092613	HITS-CLIP	melanoma cell lines	Skin	SRR5026138
+PRJNA353079	ebi.ac.uk/ena	SUB2092613	HITS-CLIP	melanoma cell lines	Skin	SRR5026139
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876947
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876948
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876949
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876950
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876951
+GSE101978	ncbi.nlm.nih.gov/geo	GEO	qCLASH	TIVE endothelial (uninfected)	Vascular	SRR5876952
+GSE136907	ncbi.nlm.nih.gov/geo	GEO	iCLIP	HMVEC (normoxia)	Vascular	SRR10071155
+GSE136907	ncbi.nlm.nih.gov/geo	GEO	iCLIP	HMVEC (normoxia)	Vascular	SRR10071156
+GSE136907	ncbi.nlm.nih.gov/geo	GEO	iCLIP	HMVEC (normoxia)	Vascular	SRR10071157
+GSE136907	ncbi.nlm.nih.gov/geo	GEO	iCLIP	HMVEC (normoxia)	Vascular	SRR10071158
+GSE99686	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	umbilical artery/vein endothelial	Vascular	SRR5646409
+GSE99686	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	umbilical artery/vein endothelial	Vascular	SRR5646410
+GSE99686	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	umbilical artery/vein endothelial	Vascular	SRR5646411
+GSE99686	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	umbilical artery/vein endothelial	Vascular	SRR5646413
+GSE99686	ncbi.nlm.nih.gov/geo	GEO	HITS-CLIP	umbilical artery/vein endothelial	Vascular	SRR5646414

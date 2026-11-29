@@ -1,0 +1,284 @@
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR189/SRR189784/SRR189784.fastq.gz
+  dir=raw
+  out=SRR189784.fastq.gz
+  checksum=md5=b299c1dd079d7d773c19c115b1ca0b0e
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR189/SRR189785/SRR189785.fastq.gz
+  dir=raw
+  out=SRR189785.fastq.gz
+  checksum=md5=15739e45e305c0d78b72d23ae6fa67b2
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR189/SRR189786/SRR189786.fastq.gz
+  dir=raw
+  out=SRR189786.fastq.gz
+  checksum=md5=084959d44804ed700315399c99305336
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR189/SRR189787/SRR189787.fastq.gz
+  dir=raw
+  out=SRR189787.fastq.gz
+  checksum=md5=914a9ce96045d6722e1666f38bee68a7
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/SRR359787/SRR359787.fastq.gz
+  dir=raw
+  out=SRR359787.fastq.gz
+  checksum=md5=677a42d4ead9cf69328883ee1b3b1ee1
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR153/009/SRR1532979/SRR1532979.fastq.gz
+  dir=raw
+  out=SRR1532979.fastq.gz
+  checksum=md5=34760e9671942483db9e9240f23f6fa7
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR343/SRR343334/SRR343334.fastq.gz
+  dir=raw
+  out=SRR343334.fastq.gz
+  checksum=md5=b94ab06b7e7d6046eec59ab6b28197df
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR343/SRR343335/SRR343335.fastq.gz
+  dir=raw
+  out=SRR343335.fastq.gz
+  checksum=md5=a7682bd45c1026e8f8e304c7ba8b2f4c
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR343/SRR343336/SRR343336.fastq.gz
+  dir=raw
+  out=SRR343336.fastq.gz
+  checksum=md5=aa08111da0237032c14f1ad55254ca5f
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR343/SRR343337/SRR343337.fastq.gz
+  dir=raw
+  out=SRR343337.fastq.gz
+  checksum=md5=044bafdbe53d941d5c400b21be1f7c6c
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR592/SRR592685/SRR592685.fastq.gz
+  dir=raw
+  out=SRR592685.fastq.gz
+  checksum=md5=738e052026d8fa2c392b2a31835d53cc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR592/SRR592686/SRR592686.fastq.gz
+  dir=raw
+  out=SRR592686.fastq.gz
+  checksum=md5=c3d0d741945a4f6cc4581ffee5e02723
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR592/SRR592687/SRR592687.fastq.gz
+  dir=raw
+  out=SRR592687.fastq.gz
+  checksum=md5=2c190e136f0cc786c57b08241c51273b
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR592/SRR592688/SRR592688.fastq.gz
+  dir=raw
+  out=SRR592688.fastq.gz
+  checksum=md5=2186bfda0a8ec6ab8017cfd42775faa7
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR592/SRR592689/SRR592689.fastq.gz
+  dir=raw
+  out=SRR592689.fastq.gz
+  checksum=md5=1ded21f90633fb92eca50a237ebd8f4a
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR048/SRR048973/SRR048973.fastq.gz
+  dir=raw
+  out=SRR048973.fastq.gz
+  checksum=md5=6952e5e7062eb907fe57f0652cd9ae48
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR048/SRR048976/SRR048976.fastq.gz
+  dir=raw
+  out=SRR048976.fastq.gz
+  checksum=md5=6a90b393aa352d4cf047f0dce52a6a21
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR650/SRR650318/SRR650318.fastq.gz
+  dir=raw
+  out=SRR650318.fastq.gz
+  checksum=md5=b41ec4faa8d78d25a65c875a1e9dcd02
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR650/SRR650320/SRR650320.fastq.gz
+  dir=raw
+  out=SRR650320.fastq.gz
+  checksum=md5=c88b5b5312cd9f71f50bc6d999cde9bc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR650/SRR650321/SRR650321.fastq.gz
+  dir=raw
+  out=SRR650321.fastq.gz
+  checksum=md5=1210006c8942bcbd0cb36475b821b698
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR654/SRR654042/SRR654042.fastq.gz
+  dir=raw
+  out=SRR654042.fastq.gz
+  checksum=md5=6d1941f5265a78f66677427fbc88b600
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR654/SRR654043/SRR654043.fastq.gz
+  dir=raw
+  out=SRR654043.fastq.gz
+  checksum=md5=b744e046e231c58aa7e76819cde7956d
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR104/002/SRR1045082/SRR1045082.fastq.gz
+  dir=raw
+  out=SRR1045082.fastq.gz
+  checksum=md5=af3892e5ed6e0e4ee9edcc3623913cf1
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR989/SRR989633/SRR989633.fastq.gz
+  dir=background
+  out=SRR989633.fastq.gz
+  checksum=md5=05a849e741de5bcf71a10a16388c34fd
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR989/SRR989634/SRR989634.fastq.gz
+  dir=background
+  out=SRR989634.fastq.gz
+  checksum=md5=37f72fa63245fc70cd89367c35030d07
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR989/SRR989635/SRR989635.fastq.gz
+  dir=background
+  out=SRR989635.fastq.gz
+  checksum=md5=9d1c45ef260d3413a5c497f4ef13b357
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR654/SRR654040/SRR654040.fastq.gz
+  dir=raw
+  out=SRR654040.fastq.gz
+  checksum=md5=c5a2abce860b5e0333863408aae577da
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR654/SRR654041/SRR654041.fastq.gz
+  dir=raw
+  out=SRR654041.fastq.gz
+  checksum=md5=1871bbfdc25bd3df85db7b8a26706d54
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/003/SRR3502923/SRR3502923.fastq.gz
+  dir=raw
+  out=SRR3502923.fastq.gz
+  checksum=md5=52a4134484afc3175631216f0b1687f4
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/006/SRR3502926/SRR3502926.fastq.gz
+  dir=raw
+  out=SRR3502926.fastq.gz
+  checksum=md5=67f674c28abed989a46abe3c42331bdc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/001/SRR3502931/SRR3502931.fastq.gz
+  dir=raw
+  out=SRR3502931.fastq.gz
+  checksum=md5=a2a0a8985adeeb6f1c8fd7c998e79b92
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/007/SRR3502967/SRR3502967.fastq.gz
+  dir=raw
+  out=SRR3502967.fastq.gz
+  checksum=md5=8c597cb761a208534b7e01f20a512504
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/009/SRR3502969/SRR3502969.fastq.gz
+  dir=raw
+  out=SRR3502969.fastq.gz
+  checksum=md5=c352e80201b80c479e9b77c8052390ad
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/000/SRR3502970/SRR3502970.fastq.gz
+  dir=raw
+  out=SRR3502970.fastq.gz
+  checksum=md5=090d19632ba45ebebc1a12507983674e
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/005/SRR3502975/SRR3502975.fastq.gz
+  dir=raw
+  out=SRR3502975.fastq.gz
+  checksum=md5=cbdbaf2f67e4424614c939dc65f6cbed
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/005/SRR3502955/SRR3502955.fastq.gz
+  dir=raw
+  out=SRR3502955.fastq.gz
+  checksum=md5=90ade3e5dfecc43a02305af77978405b
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR350/005/SRR3502965/SRR3502965.fastq.gz
+  dir=raw
+  out=SRR3502965.fastq.gz
+  checksum=md5=7ef5aec4d69b393618a74de32cea6222
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202916/ERR202916.fastq.gz
+  dir=raw
+  out=ERR202916.fastq.gz
+  checksum=md5=12b4eabf32ee2927b56d85e0b1142067
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202920/ERR202920.fastq.gz
+  dir=raw
+  out=ERR202920.fastq.gz
+  checksum=md5=6d80b5c8e2cd7d73cb3a3de48f034eb7
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202924/ERR202924.fastq.gz
+  dir=raw
+  out=ERR202924.fastq.gz
+  checksum=md5=50632213590f8620f8d79bfbaa2bc38d
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202928/ERR202928.fastq.gz
+  dir=raw
+  out=ERR202928.fastq.gz
+  checksum=md5=132e433209a95f71be747ef192036df7
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202932/ERR202932.fastq.gz
+  dir=raw
+  out=ERR202932.fastq.gz
+  checksum=md5=92b50a53003bdd0c4cf32df0a15a086a
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202936/ERR202936.fastq.gz
+  dir=raw
+  out=ERR202936.fastq.gz
+  checksum=md5=f58c12fd6ed15f08996191d14623649c
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202940/ERR202940.fastq.gz
+  dir=raw
+  out=ERR202940.fastq.gz
+  checksum=md5=e46403e29851888327b5b8a35c964a4b
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202944/ERR202944.fastq.gz
+  dir=raw
+  out=ERR202944.fastq.gz
+  checksum=md5=55b62f4cd8a74256ebaa096640c5d12c
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202948/ERR202948.fastq.gz
+  dir=raw
+  out=ERR202948.fastq.gz
+  checksum=md5=aa50789ed7bef04cd474faf643a6e24d
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202917/ERR202917.fastq.gz
+  dir=raw
+  out=ERR202917.fastq.gz
+  checksum=md5=50862ac6abc2eea6b1865a221676fffc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202921/ERR202921.fastq.gz
+  dir=raw
+  out=ERR202921.fastq.gz
+  checksum=md5=4ea2923e25548018e831218a26b69856
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202925/ERR202925.fastq.gz
+  dir=raw
+  out=ERR202925.fastq.gz
+  checksum=md5=1556e2840237d4669969dbedbe4710f8
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202929/ERR202929.fastq.gz
+  dir=raw
+  out=ERR202929.fastq.gz
+  checksum=md5=770d9e035d6533fda86401f110cbf70f
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202933/ERR202933.fastq.gz
+  dir=raw
+  out=ERR202933.fastq.gz
+  checksum=md5=80be279bc881487e0d532c507d3c343a
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202937/ERR202937.fastq.gz
+  dir=raw
+  out=ERR202937.fastq.gz
+  checksum=md5=c7891a14cc11272e50c6e1360ce085a1
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202941/ERR202941.fastq.gz
+  dir=raw
+  out=ERR202941.fastq.gz
+  checksum=md5=bc9bf48db20e1f7ba96ee6cec8d34644
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202945/ERR202945.fastq.gz
+  dir=raw
+  out=ERR202945.fastq.gz
+  checksum=md5=517347d715fb277c6cf903c220b1e812
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202949/ERR202949.fastq.gz
+  dir=raw
+  out=ERR202949.fastq.gz
+  checksum=md5=72f295b539feed7d42bff585fd2054bb
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202914/ERR202914.fastq.gz
+  dir=raw
+  out=ERR202914.fastq.gz
+  checksum=md5=5eaeec66f74b337ea2b967c3ce6eeafc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202926/ERR202926.fastq.gz
+  dir=raw
+  out=ERR202926.fastq.gz
+  checksum=md5=a604572d92125d4991caa97e4a01e8cf
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202938/ERR202938.fastq.gz
+  dir=raw
+  out=ERR202938.fastq.gz
+  checksum=md5=a589876bbedb0163b5e69aabdd309f59
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202915/ERR202915.fastq.gz
+  dir=raw
+  out=ERR202915.fastq.gz
+  checksum=md5=f44f53b0a2e47cc71eceb22bb8969fad
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202919/ERR202919.fastq.gz
+  dir=raw
+  out=ERR202919.fastq.gz
+  checksum=md5=28980cbc007ad7008870989335c86e87
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202923/ERR202923.fastq.gz
+  dir=raw
+  out=ERR202923.fastq.gz
+  checksum=md5=dfdbaca4f618291af0324523cf9ce61a
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202927/ERR202927.fastq.gz
+  dir=raw
+  out=ERR202927.fastq.gz
+  checksum=md5=b9e6b20e7864d47e3015af37e2015562
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202931/ERR202931.fastq.gz
+  dir=raw
+  out=ERR202931.fastq.gz
+  checksum=md5=ab19df4b8dc8864fc82eefb88dfd15fc
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202935/ERR202935.fastq.gz
+  dir=raw
+  out=ERR202935.fastq.gz
+  checksum=md5=16a611aa1f5a18f23a9a3915b44b8256
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202939/ERR202939.fastq.gz
+  dir=raw
+  out=ERR202939.fastq.gz
+  checksum=md5=dc6617395f9b563261ce603ea0c8a3f0
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202943/ERR202943.fastq.gz
+  dir=raw
+  out=ERR202943.fastq.gz
+  checksum=md5=670500ac041ccabe921c9ed697d9916c
+https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR202/ERR202947/ERR202947.fastq.gz
+  dir=raw
+  out=ERR202947.fastq.gz
+  checksum=md5=634056fab0f4c4aa0616053c79849046
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR881/005/SRR8816255/SRR8816255.fastq.gz
+  dir=raw
+  out=SRR8816255.fastq.gz
+  checksum=md5=7a16d4b2d2ef0cc3d08652f69deefa1a
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR881/006/SRR8816256/SRR8816256.fastq.gz
+  dir=raw
+  out=SRR8816256.fastq.gz
+  checksum=md5=7710f534dc1973458c872abf450765f2
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR379/045/SRR37906445/SRR37906445.fastq.gz
+  dir=raw
+  out=SRR37906445.fastq.gz
+  checksum=md5=9032a672f08d20651b2f09cb8f7b8b36
+https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR379/049/SRR37906449/SRR37906449.fastq.gz
+  dir=raw
+  out=SRR37906449.fastq.gz
+  checksum=md5=b3f8fe783947845d5c88f9c55222aee2

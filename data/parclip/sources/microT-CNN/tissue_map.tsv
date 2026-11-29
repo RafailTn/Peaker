@@ -1,0 +1,38 @@
+tissue	cell_type_norm	cell_type_raw	n_ago_clip_libs_paper	n_perturbation_exps_paper
+Kidney	HEK293	HEK293	22	5
+Kidney	HEK293T	HEK293T	22	5
+Kidney	293S	293S	22	5
+B lymphocyte	CRL1432	CRL1432	7	5
+B lymphocyte	CRL1596	CRL1596	7	5
+B lymphocyte	H929	H929	7	5
+B lymphocyte	P3HR1	P3HR1	7	5
+B lymphocyte	DG75	DG75	7	5
+B lymphocyte	ST486	ST486	7	5
+B lymphocyte	BC1	BC1	7	5
+B lymphocyte	BC3	BC3	7	5
+Bone Marrow	HMSC	HMSC	18	1
+Bone Marrow	BCBL1	BCBL1	18	1
+Bone Marrow	HS27A	HS27A	18	1
+Bone Marrow	HS5	HS5	18	1
+Bone Marrow	TRHBMEC	TRHBMEC	18	1
+Pancreas	PANC1	PANC1	1	2
+Pancreas	BETA	BETA	1	2
+Brain	H4	H4	11	7
+Brain	SW1783	SW1783	11	7
+Brain	U87	U87	11	7
+Brain	U872M1	U872M1	11	7
+Mammary Gland	MCF7	MCF7	13	7
+Mammary Gland	MCF7FR	MCF7FR	13	7
+Mammary Gland	MDAMB231	MDAMB231	13	7
+Mammary Gland	SUM159	SUM159	13	7
+Mammary Gland	BT474	BT474	13	7
+Cervix	HELA	HELA	3	30
+Cervix	TZMBL	TZMBL	3	30
+Ovary	HEY	HEY	4	3
+Ovary	A2780	A2780	4	3
+Prostate	LNCAP	LNCAP	5	5
+Prostate	PC3	PC3	5	5
+Prostate	DU145	DU145	5	5
+Prostate	22RV1	22RV1	5	5
+Prostate	LAPC4	LAPC4	5	5
+Intestine	HCT116	HCT116	36	2

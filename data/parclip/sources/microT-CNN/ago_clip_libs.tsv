@@ -1,0 +1,139 @@
+accession	repository	authors	experiment	cell_line	tissue	sample
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084041
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084043
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084047
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084065
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084079
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084040
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084042
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084044
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084046
+GSE44404	ncbi.nlm.nih.gov/geo	Fedor V	HITS-CLIP	293S	Kidney	GSM1084064
+GSE32109	ncbi.nlm.nih.gov/geo	Gottwein E	PAR-CLIP	BC1	B lymphocyte	GSM796038
+GSE32109	ncbi.nlm.nih.gov/geo	Gottwein E	PAR-CLIP	BC3	B lymphocyte	GSM796040
+GSE41357	ncbi.nlm.nih.gov/geo	Haecker I	HITS-CLIP	BC3	B lymphocyte	GSM1015450
+GSE41357	ncbi.nlm.nih.gov/geo	Haecker I	HITS-CLIP	BC3	B lymphocyte	GSM1015451
+GSE41357	ncbi.nlm.nih.gov/geo	Haecker I	HITS-CLIP	BC3	B lymphocyte	GSM1015452
+GSE41357	ncbi.nlm.nih.gov/geo	Haecker I	HITS-CLIP	BCBL1	Bone Marrow	GSM1015453
+GSE41357	ncbi.nlm.nih.gov/geo	Haecker I	HITS-CLIP	BCBL1	Bone Marrow	GSM1015454
+GSE43909	ncbi.nlm.nih.gov/geo	Erhard F	PAR-CLIP	BCBL1	Bone Marrow	GSM1074233
+GSE43909	ncbi.nlm.nih.gov/geo	Erhard F	PAR-CLIP	BCBL1	Bone Marrow	GSM1074234
+GSE43909	ncbi.nlm.nih.gov/geo	Erhard F	PAR-CLIP	DG75	B lymphocyte	GSM1074231
+GSE43909	ncbi.nlm.nih.gov/geo	Erhard F	PAR-CLIP	DG75	B lymphocyte	GSM1074232
+GSE52314	ncbi.nlm.nih.gov/geo	Kameswaran1 V	HITS-CLIP	BETA	Pancreas	GSM1262771
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259105
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259106
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259107
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259108
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259109
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259110
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259111
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259112
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259113
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259114
+GSE52084	ncbi.nlm.nih.gov/geo	Boudreau RL	HITS-CLIP	brain	Brain	GSM1259115
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	BT474	Mammary Gland	GSM1395166
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	BT474	Mammary Gland	GSM1395167
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	BT474	Mammary Gland	GSM1395168
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MCF7	Mammary Gland	GSM1395163
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MCF7	Mammary Gland	GSM1395164
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MCF7	Mammary Gland	GSM1395165
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MDAMB231	Mammary Gland	GSM1395169
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MDAMB231	Mammary Gland	GSM1395170
+GSE57855	ncbi.nlm.nih.gov/geo	Pillai MM	HITS-CLIP	MDAMB231	Mammary Gland	GSM1395171
+GSE28865	ncbi.nlm.nih.gov/geo	Kishore S	PAR-CLIP	HEK293	Kidney	GSM714644
+GSE28865	ncbi.nlm.nih.gov/geo	Kishore S	PAR-CLIP	HEK293	Kidney	GSM714645
+GSE28865	ncbi.nlm.nih.gov/geo	Kishore S	PAR-CLIP	HEK293	Kidney	GSM714646
+GSE28865	ncbi.nlm.nih.gov/geo	Kishore S	PAR-CLIP	HEK293	Kidney	GSM714647
+GSE21918	ncbi.nlm.nih.gov/geo	Hafner M	PAR-CLIP	HEK293	Kidney	GSM545212
+GSE21918	ncbi.nlm.nih.gov/geo	Hafner M	PAR-CLIP	HEK293	Kidney	GSM545213
+GSE21918	ncbi.nlm.nih.gov/geo	Hafner M	PAR-CLIP	HEK293	Kidney	GSM545214
+GSE21918	ncbi.nlm.nih.gov/geo	Hafner M	PAR-CLIP	HEK293	Kidney	GSM545215
+GSE43574	ncbi.nlm.nih.gov/geo	Memczak S	PAR-CLIP	HEK293	Kidney	GSM1065667
+GSE43574	ncbi.nlm.nih.gov/geo	Memczak S	PAR-CLIP	HEK293	Kidney	GSM1065668
+GSE43574	ncbi.nlm.nih.gov/geo	Memczak S	PAR-CLIP	HEK293	Kidney	GSM1065669
+GSE43574	ncbi.nlm.nih.gov/geo	Memczak S	PAR-CLIP	HEK293	Kidney	GSM1065670
+GSE42701	ncbi.nlm.nih.gov/geo	Xue Y	HITS-CLIP	HELA	Cervix	GSM1048187
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HMSC	Bone Marrow	GSM1013110
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HMSC	Bone Marrow	GSM1013113
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HMSC	Bone Marrow	GSM1013114
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HMSC	Bone Marrow	GSM1013115
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HMSC	Bone Marrow	GSM1013116
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS27A	Bone Marrow	GSM1013103
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS27A	Bone Marrow	GSM1013106
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS27A	Bone Marrow	GSM1013109
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS5	Bone Marrow	GSM1013104
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS5	Bone Marrow	GSM1013105
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	HS5	Bone Marrow	GSM1013108
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	TRHBMEC	Bone Marrow	GSM1013112
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	TRHBMEC	Bone Marrow	GSM1013117
+GSE41272	ncbi.nlm.nih.gov/geo	Balakrishnan I	HITS-CLIP	TRHBMEC	Bone Marrow	GSM1013118
+GSE41437	ncbi.nlm.nih.gov/geo	Skalsky RL	PAR-CLIP	EF3DAGO2	NA	GSM1020021
+GSE41437	ncbi.nlm.nih.gov/geo	Skalsky RL	PAR-CLIP	LCL35	NA	GSM1020022
+GSE41437	ncbi.nlm.nih.gov/geo	Skalsky RL	PAR-CLIP	LCLBAC	NA	GSM1020023
+GSE41437	ncbi.nlm.nih.gov/geo	Skalsky RL	PAR-CLIP	LCLBACD1	NA	GSM1020024
+GSE41437	ncbi.nlm.nih.gov/geo	Skalsky RL	PAR-CLIP	LCLBACD3	NA	GSM1020025
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	LNCAP	Prostate	SRR3502923
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	LNCAP	Prostate	SRR3502926
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	LNCAP	Prostate	SRR3502931
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	22RV1	Prostate	SRR3502967
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	22RV1	Prostate	SRR3502969
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	22RV1	Prostate	SRR3502970
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	DU145	Prostate	SRR3502975
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	LAPC4	Prostate	SRR3502955
+SRP075075	ncbi.nlm.nih.gov/sra	Hamilton MP	PAR-CLIP	LAPC4	Prostate	SRR3502965
+SRP033584	ncbi.nlm.nih.gov/sra	Farazi TA	PAR-CLIP	MCF7	Mammary Gland	SRR1045082
+GSE59944	ncbi.nlm.nih.gov/geo	Whisnant AW	PAR-CLIP	TZMBL	Cervix	GSM1462573
+GSE59944	ncbi.nlm.nih.gov/geo	Whisnant AW	PAR-CLIP	TZMBL	Cervix	GSM1462574
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202916
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202920
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202924
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202928
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202932
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202936
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202940
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202944
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202948
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202917
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202921
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202925
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202929
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202933
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202937
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202941
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202945
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202949
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202914
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202918
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202922
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202926
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202930
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202934
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202938
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202942
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202946
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202915
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202919
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202923
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202927
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202931
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202935
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202939
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202943
+ERP002007	ncbi.nlm.nih.gov/sra	Krell J	PAR-CLIP	HCT116	Intestine	ERR202947
+GSE98670	ncbi.nlm.nih.gov/geo	Benway CJ	PAR-CLIP	HK2	NA	GSM2609180
+GSE98670	ncbi.nlm.nih.gov/geo	Benway CJ	PAR-CLIP	HK2	NA	GSM2609181
+GSE98670	ncbi.nlm.nih.gov/geo	Benway CJ	PAR-CLIP	HK2	NA	GSM2609182
+GSE98670	ncbi.nlm.nih.gov/geo	Benway CJ	PAR-CLIP	HK2	NA	GSM2609183
+GSE129076	ncbi.nlm.nih.gov/geo	Muys BR	PAR-CLIP	A2780	Ovary	GSM3693008
+GSE129076	ncbi.nlm.nih.gov/geo	Muys BR	PAR-CLIP	A2780	Ovary	GSM3693009
+GSE129076	ncbi.nlm.nih.gov/geo	Muys BR	PAR-CLIP	A2780	Ovary	GSM3693010
+GSE129076	ncbi.nlm.nih.gov/geo	Muys BR	PAR-CLIP	A2780	Ovary	GSM3693011
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065789
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065790
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065791
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065792
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065793
+GSE78059	ncbi.nlm.nih.gov/geo	Gillen AE	HITS-CLIP	MCF7	Mammary Gland	GSM2065794
+GSE59944	ncbi.nlm.nih.gov/geo	Whisnant AW	PAR-CLIP	C8166	NA	GSM1462572
+SRP009082	ncbi.nlm.nih.gov/sra	Lipchina I	PAR-CLIP	ESC	NA	SRR359787

@@ -1,0 +1,35 @@
+# ---- data: raw reads, references and pipeline outputs (~264 GB); keep only small metadata ----
+data/*
+!data/parclip/
+data/parclip/*
+!data/parclip/README.md
+!data/parclip/manifest.tsv
+!data/parclip/dropped_runs.tsv
+!data/parclip/aria2_input.txt
+!data/parclip/sources/
+!data/parclip/processed/
+data/parclip/processed/*
+!data/parclip/processed/qc_summary.tsv
+
+# ---- model outputs ----
+checkpoints/
+predictions/
+logs/
+*.pt
+*.db
+
+# ---- environments and workflow state ----
+.pixi/
+.snakemake/
+
+# ---- Python / editor clutter ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# ---- local backups made while editing configs and manifests ----
+*.bak
+
+# ---- released checkpoints ----
+!models/*.pt

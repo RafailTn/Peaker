@@ -1,0 +1,22 @@
+[workspace]
+name = "peaker-preprocessing"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.11.*"
+snakemake-minimal = ">=8"
+cutadapt = "*"
+star = "*"
+bowtie2 = "*"
+samtools = "*"
+pysam = "*"
+numpy = "*"
+pandas = "*"
+pyyaml = "*"
+pigz = "*"
+
+[tasks]
+# Full pipeline (all runs whose download is complete). Extra args are passed to snakemake.
+pipeline = "snakemake --cores 64 --resources mem_gb=300 --printshellcmds"
+dry = "snakemake -n --quiet rules"
