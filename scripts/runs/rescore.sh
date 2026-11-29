@@ -3,9 +3,8 @@
 # Halves: scripts/eval/build_halves.sh. miRNA counts: scripts/eval/mirna_counts.py (data/parclip/processed/mirna_counts.tsv).
 # Step 1 of the normalisation fix: rescore existing models with UTR filters in READ units.
 set -e
-cd /mnt/raid1/rafail/Peaker
-S=/tmp/claude-1010/-mnt-raid1-rafail-Peaker/6d17551e-7600-4a2a-b33a-9e94083c5198/scratchpad
-PX="$HOME/.pixi/bin/pixi run --manifest-path deps/pixi.toml python"
+cd "$(dirname "$0")/../.."
+PX="pixi run --manifest-path deps/pixi.toml python"
 T=data/parclip/processed/tsv; E=predictions/eclip
 te() { echo $T/$1.${2:-coverage}.3UTR.only_chr10.tsv; }
 f() { echo $T/$1.${2:-coverage}.3UTR.all_chrs_except_chr10.tsv,$T/$1.${2:-coverage}.3UTR.only_chr10.tsv; }

@@ -1,7 +1,7 @@
 # Source tables: microT-CNN AGO-CLIP compendium
 
 These are copies (2026-11-13) of tables from the microT-CNN negatives replication project
-`/mnt/raid1/rafail/microT-CNN-negatives` (do not edit that folder). They record where every additional AGO PAR-CLIP run in
+`microT-CNN-negatives` (a separate local checkout). They record where every additional AGO PAR-CLIP run in
 `../../manifest.tsv` (rows with `source` = `microT-CNN` / `microT-CNN-extra`) comes from.
 
 | file | origin |

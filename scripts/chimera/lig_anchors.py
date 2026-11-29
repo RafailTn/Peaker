@@ -2,10 +2,10 @@
 Uses mreseeker's relabel_chimeras.load_sample (HybriDetector filters + high-confidence + unique miRNA;
 anchor = ligation point in mRNA sense: miRNA-first -> target 5' end, target-first -> target 3' end).
 Writes one row per (chr, pos0, strand) with summed unique chimeric reads."""
-import argparse, importlib.util
+import argparse, importlib.util, os
 from multiprocessing import Pool
 import pandas as pd
-spec = importlib.util.spec_from_file_location("rc", "/mnt/raid1/rafail/mreseeker/src/cnn/relabel_chimeras.py")
+spec = importlib.util.spec_from_file_location("rc", os.path.join(os.environ["MRESEEKER"], "src/cnn/relabel_chimeras.py"))   # MRESEEKER = mreseeker checkout
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 p = argparse.ArgumentParser(); p.add_argument("--samples", nargs="+", required=True); p.add_argument("--out", required=True)
 p.add_argument("--exclude-mirna", nargs="*", default=["hsa-miR-1-3p", "hsa-miR-124-3p"])

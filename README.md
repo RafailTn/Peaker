@@ -143,6 +143,7 @@ Train on the raw targets by default. Background-subtracted (`_bgsub`) targets ga
 
 ## Notes
 
-- **Hard-coded paths:** some scripts (eCLIP FASTQ links, chimera builders, `mirna_counts.py`) use absolute paths to
-  the HybriDetector pipeline and to a miRBase hg38 table on the original machine. Adjust them before running elsewhere.
+- **External checkouts:** the chimera builders and the HEK293T halves read tables from separate Hybridetector_pipeline
+  and mreseeker checkouts. Point `HYBRIDETECTOR` and `MRESEEKER` at them; the scripts stop if a variable they need is
+  unset. The eCLIP FASTQ symlinks in `data/parclip/eclip/` (not tracked) must be recreated on a new machine.
 - **Not in the repo:** `checkpoints/`, predictions and logs are left out by `.gitignore`. Only the two checkpoints in `models/` are tracked.

@@ -20,6 +20,6 @@ for h in A B; do for sc in median_ratio total; do
      --bg-train $H/in_hek_$h.coverage.train.tsv --bg-test $H/in_hek_$h.coverage.chr10.tsv \
      --train-out $H/insub_${sc}_$h.train.tsv --test-out $H/insub_${sc}_$h.chr10.tsv --summary $H/insub_${sc}_$h.json --scale $sc)
 done; done
-HD=/mnt/raid1/rafail/Hybridetector_pipeline/data
+HD=${HYBRIDETECTOR:?set HYBRIDETECTOR to the Hybridetector_pipeline checkout}/data
 pixi run --manifest-path deps/pixi.toml python scripts/chimera/build_chim.py --chimeras $HD/AGO2_eCLIP_Manakov2022_{train,test,leftout}_v7.tsv \
   --tsv $H/ecl_hek_A.coverage.chr10.tsv $H/ecl_hek_B.coverage.chr10.tsv --out-mask $H/chimask_A.chr10.tsv $H/chimask_B.chr10.tsv

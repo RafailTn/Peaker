@@ -5,7 +5,8 @@ in a Claude Code scratchpad that was later cleared, then recovered from the sess
 with every recorded patch replayed. `chimera/build_targets.sh` was checked to reproduce all existing chimera TSVs
 in `data/parclip/processed/tsv` byte for byte.
 
-Run from the repo root. They read HybriDetector / mreseeker tables read-only and write only into `data/parclip/processed/tsv`.
+Run from the repo root. Set `HYBRIDETECTOR` and `MRESEEKER` to the Hybridetector_pipeline and mreseeker checkouts
+first; the scripts stop if a variable they need is unset. They read those tables read-only and write only into `data/parclip/processed/tsv`.
 
 ## `chimera/`: chimera-derived eCLIP targets
 
@@ -43,7 +44,7 @@ not read counts. Use `compare_preds.py --reads NAME=50` (or `seed_enrich.py --sc
 - **`mirna_counts.py`:** per-group mature-miRNA read counts from the pipeline BAMs. These are the `--counts` input of
   `seed_enrich.py`. It has one column per `eclip:<cell_line>` and `parclip:<tissue>` group, plus `background:parclip`
   (FLAG-GFP) and `background:eclip` (HEK293T size-matched inputs). Run it with the preprocessing env:
-  `pixi run --manifest-path preprocessing/pixi.toml python -I scripts/eval/mirna_counts.py /mnt/raid1/rafail/mreseeker/data/mirbase_mature_hg38.tsv data/parclip/manifest.tsv data/parclip/processed/bam data/parclip/processed/mirna_counts.tsv`.
+  `pixi run --manifest-path preprocessing/pixi.toml python -I scripts/eval/mirna_counts.py $MRESEEKER/data/mirbase_mature_hg38.tsv data/parclip/manifest.tsv data/parclip/processed/bam data/parclip/processed/mirna_counts.tsv`.
 - **`build_halves.sh`:** split-half replicate TSVs of the HEK293T eCLIP IPs and inputs (raw, input-subtracted and
   chimera-masked) in `data/parclip/processed/halves/`, for `compare_preds.py --ceiling`.
 

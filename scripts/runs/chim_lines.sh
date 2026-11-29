@@ -2,11 +2,10 @@
 # Run record from 2026-11-15..19, recovered from the session transcript; scratchpad paths rewritten to the repo.
 # Halves: scripts/eval/build_halves.sh. miRNA counts: scripts/eval/mirna_counts.py (data/parclip/processed/mirna_counts.tsv).
 set -e
-cd /mnt/raid1/rafail/Peaker
-S=/tmp/claude-1010/-mnt-raid1-rafail-Peaker/6d17551e-7600-4a2a-b33a-9e94083c5198/scratchpad
-PX="$HOME/.pixi/bin/pixi run --manifest-path deps/pixi.toml python"
+cd "$(dirname "$0")/../.."
+PX="pixi run --manifest-path deps/pixi.toml python"
 T=data/parclip/processed/tsv
-HP=/mnt/raid1/rafail/Hybridetector_pipeline/external/HybriDetector/hyb_pairs
+HP=${HYBRIDETECTOR:?set HYBRIDETECTOR to the Hybridetector_pipeline checkout}/external/HybriDetector/hyb_pairs
 sfx=unified_length_all_types_unique_high_confidence.tsv
 te() { echo $T/$1.coverage.3UTR.only_chr10.tsv; }
 f() { echo $T/$1.coverage.3UTR.all_chrs_except_chr10.tsv,$T/$1.coverage.3UTR.only_chr10.tsv; }
@@ -14,7 +13,7 @@ declare -A SRC
 SRC[hspc]="$HP/HSPC_cellsB_total_rep1_IP.$sfx $HP/HSPC_cellsB_total_rep2_IP.$sfx"
 SRC[kasumi1]="$HP/Kasumi1_total_IP.$sfx"
 SRC[sum159pt]="$HP/SUM159PT_ctrl_rep1_IP.$sfx $HP/SUM159PT_ctrl_rep2_IP.$sfx"
-SRC[saec]="/mnt/raid1/rafail/mreseeker/data/gse304955_novel_labelled_v7.tsv"
+SRC[saec]="${MRESEEKER:?set MRESEEKER to the mreseeker checkout}/data/gse304955_novel_labelled_v7.tsv"
 declare -A SEED=([hspc]="eclip:HSPC (cord blood)" [kasumi1]="eclip:Kasumi-1" [sum159pt]="eclip:SUM159PT" [saec]="eclip:SAEC")
 for l in hspc kasumi1 sum159pt saec; do
   echo "=== build $l $(date)"

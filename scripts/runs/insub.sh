@@ -2,12 +2,11 @@
 # Run record from 2026-11-15..19, recovered from the session transcript; scratchpad paths rewritten to the repo.
 # Halves: scripts/eval/build_halves.sh. miRNA counts: scripts/eval/mirna_counts.py (data/parclip/processed/mirna_counts.tsv).
 set -e
-cd /mnt/raid1/rafail/Peaker/preprocessing
+cd "$(dirname "$0")/../../preprocessing"
 echo "=== pipeline $(date)"
 pixi run snakemake --cores 64 --rerun-triggers mtime input --resources mem_gb=300 > ../logs/snakemake_insub.log 2>&1
-cd /mnt/raid1/rafail/Peaker
-S=/tmp/claude-1010/-mnt-raid1-rafail-Peaker/6d17551e-7600-4a2a-b33a-9e94083c5198/scratchpad
-PX="$HOME/.pixi/bin/pixi run --manifest-path deps/pixi.toml python"
+cd ..
+PX="pixi run --manifest-path deps/pixi.toml python"
 T=data/parclip/processed/tsv
 te() { echo $T/$1.coverage.3UTR.only_chr10.tsv; }
 f() { echo $T/$1.$2.3UTR.all_chrs_except_chr10.tsv,$T/$1.$2.3UTR.only_chr10.tsv; }

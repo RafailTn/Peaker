@@ -8,7 +8,7 @@ D=scripts/chimera; T=data/parclip/processed/tsv; TMP=${TMPDIR:-/tmp}/peaker_chim
 PX="pixi run --manifest-path deps/pixi.toml python"
 SP="all_chrs_except_chr10 only_chr10"
 both() { for sp in $SP; do echo $T/$1.coverage.3UTR.$sp.tsv; done; }
-HD=/mnt/raid1/rafail/Hybridetector_pipeline
+HD=${HYBRIDETECTOR:?set HYBRIDETECTOR to the Hybridetector_pipeline checkout}
 HP=$HD/external/HybriDetector/hyb_pairs; sfx=unified_length_all_types_unique_high_confidence.tsv
 
 # 1. HEK293T mask / density: Manakov 2022 labelled chimeras (train + test + left-out), miR-1/124 (Expt8 OE) dropped
@@ -21,7 +21,7 @@ declare -A SRC=(
   [hspc]="$HP/HSPC_cellsB_total_rep1_IP.$sfx $HP/HSPC_cellsB_total_rep2_IP.$sfx"
   [kasumi1]="$HP/Kasumi1_total_IP.$sfx"
   [sum159pt]="$HP/SUM159PT_ctrl_rep1_IP.$sfx $HP/SUM159PT_ctrl_rep2_IP.$sfx"
-  [saec]="/mnt/raid1/rafail/mreseeker/data/gse304955_novel_labelled_v7.tsv")
+  [saec]="${MRESEEKER:?set MRESEEKER to the mreseeker checkout}/data/gse304955_novel_labelled_v7.tsv")
 for l in hspc kasumi1 sum159pt saec; do g=eclip_$l
   $PX $D/build_chim.py --chimeras ${SRC[$l]} --tsv $(both $g) --out-mask $(both ${g}_chimask) --out-dens $(both ${g}_chimdens) \
     --summary $T/${g}_chim.summary.json
@@ -40,7 +40,7 @@ S="Expt1_293T_NoGelChimeCLIP_rep1 Expt1_293T_NoGelChimeCLIP_rep2 Expt1_293T_With
    Expt4_293T_NoGelChimeCLIP_rep1 Expt4_293T_WithGelChimeCLIP_rep1 Expt9_293T_NoGelChimeCLIP_rep1 Expt9_293T_NoGelChimeCLIP_rep2
    Expt9_293T_WithGelChimeCLIP_rep1 Expt9_293T_WithGelChimeCLIP_rep2"
 A=$TMP/hek_lig_anchors.tsv
-( cd $HD/external/HybriDetector && python3 "$OLDPWD/$D/lig_anchors.py" --out $A --samples $S )
+( cd $HD/external/HybriDetector && MRESEEKER=${MRESEEKER:?set MRESEEKER to the mreseeker checkout} python3 "$OLDPWD/$D/lig_anchors.py" --out $A --samples $S )
 $PX $D/build_lig_peak.py --anchors $A \
   --ip $(for sp in $SP; do echo $T/eclip_hek293t_matched.read_start.3UTR.$sp.tsv; done) \
   --input $(for sp in $SP; do echo $T/eclip_input_hek293t.read_start.3UTR.$sp.tsv; done) \
